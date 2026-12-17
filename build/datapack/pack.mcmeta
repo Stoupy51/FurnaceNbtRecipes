@@ -1,9 +1,9 @@
 {
 	"pack": {
-		"pack_format": 121,
-		"description": "FurnaceNbtRecipes [1.13.1] by Stoupy51",
+		"pack_format": 129,
+		"description": "FurnaceNbtRecipes [1.13.2] by Stoupy51",
 		"min_format": [
-			121,
+			129,
 			0
 		],
 		"max_format": [

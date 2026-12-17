@@ -1,9 +1,0 @@
-{
-	"version": 3,
-	"file": "look_all.mcfunction",
-	"sources": [
-		"user/check_for_furnaces.py"
-	],
-	"names": [],
-	"mappings": "AAYsE;;;;;;;;AACtE;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA"
-}

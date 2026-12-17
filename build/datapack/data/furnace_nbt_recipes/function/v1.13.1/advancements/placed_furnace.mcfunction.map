@@ -1,9 +1,0 @@
-{
-	"version": 3,
-	"file": "placed_furnace.mcfunction",
-	"sources": [
-		"user/link.py"
-	],
-	"names": [],
-	"mappings": "AAkDyD;;;;;;;;AACzD;AACA;AACA"
-}

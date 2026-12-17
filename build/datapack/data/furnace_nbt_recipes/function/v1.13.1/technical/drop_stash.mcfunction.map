@@ -1,9 +1,0 @@
-{
-	"version": 3,
-	"file": "drop_stash.mcfunction",
-	"sources": [
-		"user/technical.py"
-	],
-	"names": [],
-	"mappings": "AA6OkD;;;;;;;;;;AAClD;AACA"
-}
