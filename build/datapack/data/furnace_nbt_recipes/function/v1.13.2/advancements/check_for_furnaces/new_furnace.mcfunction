@@ -12,3 +12,7 @@ data merge entity @s {data:{name:"Furnace NBT Recipes: tracked furnace"}}
 scoreboard players set @s furnace_nbt_recipes.speed 1000
 function #furnace_nbt_recipes:v1/configure_furnace
 
+execute if block ~ ~ ~ minecraft:furnace unless data block ~ ~ ~ components."minecraft:custom_data".unjank.container_id run data modify block ~ ~ ~ components."minecraft:custom_data".unjank.container_id set value "furnace_nbt_recipes:smelting"
+execute if block ~ ~ ~ minecraft:blast_furnace unless data block ~ ~ ~ components."minecraft:custom_data".unjank.container_id run data modify block ~ ~ ~ components."minecraft:custom_data".unjank.container_id set value "furnace_nbt_recipes:blasting"
+execute if block ~ ~ ~ minecraft:smoker unless data block ~ ~ ~ components."minecraft:custom_data".unjank.container_id run data modify block ~ ~ ~ components."minecraft:custom_data".unjank.container_id set value "furnace_nbt_recipes:smoking"
+

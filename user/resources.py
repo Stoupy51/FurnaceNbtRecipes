@@ -1,35 +1,44 @@
 
-# ruff: noqa: E501
 # Imports
-from beet import Advancement, FunctionTag
+from beet import Advancement, FunctionTag, JsonFile
 from stewbeet import Context, JsonDict, set_json_encoder
 
+# Constants
+COOKING_STATIONS = {"smelting": "furnace", "blasting": "blast_furnace", "smoking": "smoker"}
 
-# Setup json resources (advancement, function tags)
+
+# Functions
 def setup_resources(ctx: Context) -> None:
 	ns: str = ctx.project_id
 	version: str = ctx.project_version
 
-	json_content: JsonDict
+	for kind, block in COOKING_STATIONS.items():
+		menu = f"minecraft:{block}"
+		station: JsonDict = {"type": "unjank:item", "item": {"id": menu}}
+		ctx.data[ns].extra[f"unjank/recipe_category/{kind}.json"] = set_json_encoder(JsonFile({
+			"menu_type": menu,
+			"title": {"translate": f"gui.jei.category.{kind}"},
+			"icon": station, "workstations": [station],
+			"background": {
+				"texture": f"minecraft:textures/gui/container/{block}.png", "texture_width": 256, "texture_height": 256,
+				"u": 55, "v": 16, "width": 82, "height": 54,
+			},
+			"slots": {
+				"input": {"role": "input", "x": 1, "y": 1, "slot": 0},
+				"result": {"role": "output", "x": 61, "y": 19},
+			},
+		}))
 
-	json_content = {"criteria":{"requirement":{"trigger":"minecraft:placed_block","conditions":{"location":{"type":"minecraft:location_check","predicate":{"block":{"blocks":f"#{ns}:furnaces"}}}}}},"requirements":[["requirement"]],"rewards":{"function":f"{ns}:v{version}/advancements/placed_furnace"}}
+	json_content: JsonDict = {
+		"criteria": {"requirement": {
+			"trigger": "minecraft:placed_block",
+			"conditions": {"location": {"type": "minecraft:location_check", "predicate": {"block": {"blocks": f"#{ns}:furnaces"}}}},
+		}},
+		"requirements": [["requirement"]],
+		"rewards": {"function": f"{ns}:v{version}/advancements/placed_furnace"},
+	}
 	ctx.data[ns].advancements[f"v{version}/placed_furnace"] = set_json_encoder(Advancement(json_content), max_level=-1)
 
-	json_content = {"values":[]}
-	ctx.data[ns].function_tags["v1/blasting_recipes"] = set_json_encoder(FunctionTag(json_content))
-
-	json_content = {"values":[]}
-	ctx.data[ns].function_tags["v1/configure_furnace"] = set_json_encoder(FunctionTag(json_content))
-
-	json_content = {"values":[]}
-	ctx.data[ns].function_tags["v1/disable_cooking"] = set_json_encoder(FunctionTag(json_content))
-
-	json_content = {"values":[]}
-	ctx.data[ns].function_tags["v1/recipes_used"] = set_json_encoder(FunctionTag(json_content))
-
-	json_content = {"values":[]}
-	ctx.data[ns].function_tags["v1/smelting_recipes"] = set_json_encoder(FunctionTag(json_content))
-
-	json_content = {"values":[]}
-	ctx.data[ns].function_tags["v1/smoking_recipes"] = set_json_encoder(FunctionTag(json_content))
+	for tag in ("blasting_recipes", "configure_furnace", "disable_cooking", "recipes_used", "smelting_recipes", "smoking_recipes"):
+		ctx.data[ns].function_tags[f"v1/{tag}"] = set_json_encoder(FunctionTag({"values":[]}))
 

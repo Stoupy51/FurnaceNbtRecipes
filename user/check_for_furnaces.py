@@ -1,11 +1,12 @@
 
-# ruff: noqa: E501
 # Imports
 from beet import Context
 from stewbeet import write_versioned_function
 
+from user.resources import COOKING_STATIONS
 
-# Setup check for furnaces functions
+
+# Functions
 def setup_check_for_furnaces_functions(ctx: Context) -> None:
 	ns: str = ctx.project_id
 	version: str = ctx.project_version
@@ -354,4 +355,9 @@ data merge entity @s {{data:{{name:"Furnace NBT Recipes: tracked furnace"}}}}
 scoreboard players set @s {ns}.speed 1000
 function #{ns}:v1/configure_furnace
 """)
+	container = 'components."minecraft:custom_data".unjank.container_id'
+	for kind, block in COOKING_STATIONS.items():
+		write_versioned_function("advancements/check_for_furnaces/new_furnace", f"""
+execute if block ~ ~ ~ minecraft:{block} unless data block ~ ~ ~ {container} run data modify block ~ ~ ~ {container} set value "{ns}:{kind}"
+""".strip())
 
