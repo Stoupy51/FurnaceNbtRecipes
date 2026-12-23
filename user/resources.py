@@ -1,6 +1,6 @@
 
 # Imports
-from beet import Advancement, FunctionTag, JsonFile
+from beet import Advancement, FunctionTag, JsonFile, Recipe
 from stewbeet import Context, JsonDict, set_json_encoder
 
 # Constants
@@ -41,4 +41,13 @@ def setup_resources(ctx: Context) -> None:
 
 	for tag in ("blasting_recipes", "configure_furnace", "disable_cooking", "recipes_used", "smelting_recipes", "smoking_recipes"):
 		ctx.data[ns].function_tags[f"v1/{tag}"] = set_json_encoder(FunctionTag({"values":[]}))
+
+	# Never cooked: a furnace pays the experience of the recipes listed in its RecipesUsed, and technical/default_xp lists this one
+	ctx.data[ns].recipes["xp/1.0"] = set_json_encoder(Recipe({
+		"type": "minecraft:smelting",
+		"ingredient": "minecraft:command_block",
+		"result": {"id": "minecraft:command_block"},
+		"experience": 1.0,
+		"cookingtime": 200,
+	}))
 
